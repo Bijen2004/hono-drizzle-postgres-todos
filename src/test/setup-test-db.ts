@@ -15,7 +15,7 @@ const adminDbUrl = process.env.ADMIN_DATABASE_URL
 
 export async function createTestDb():Promise<TestDbContext>{
     const testDbName = `test_db_${randomUUID().replace(/-/g,'')}`
-    const testDbUrl = `postgresql://user:password@localhost:5432/${testDbName}`
+    const testDbUrl = `postgresql://user:password@localh3ost:5432/${testDbName}`
 
     const adminPool = new Pool({connectionString:adminDbUrl})
 
