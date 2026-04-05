@@ -1,13 +1,26 @@
 import type { UUID } from "crypto";
 import { db } from "./db.js";
-import { todosTable } from "./schema.js";
+import { todosTable, usersTable } from "./schema.js";
 import { desc, eq } from "drizzle-orm";
+import bcrypt from 'bcrypt'
 
-type NewTodo = {
+export type NewTodo = {
     userId:UUID,
     title:string;
     description?:string;
     completed?:boolean;
+}
+
+export const insertUser = async(email:string, password:string)=>{
+    const passwordHash = await bcrypt.hash(password,10)
+
+    const [user] = await db.insert(usersTable).values({
+        email,
+        passwordHash
+    })
+    .returning()
+
+    return user.id as UUID;
 }
 
 export const getTodosByUserId = async(userId:UUID)=>{
